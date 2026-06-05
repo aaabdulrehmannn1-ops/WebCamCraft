@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCamRecorder - Video Recording Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>WebCamRecorder</h1>
+            <p class="subtitle">Record your camera with ease</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Live Preview Section -->
+            <section class="preview-section">
+                <div class="video-container">
+                    <video id="previewVideo" class="preview-video" autoplay muted></video>
+                    <div class="video-overlay" id="videoOverlay">
+                        <span>Camera Preview</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="button-group">
+                    <button id="startCameraBtn" class="btn btn-primary">
+                        <span class="btn-icon">📷</span>
+                        Start Camera
+                    </button>
+                    <button id="startRecordingBtn" class="btn btn-success" disabled>
+                        <span class="btn-icon">⏹️</span>
+                        Start Recording
+                    </button>
+                    <button id="stopRecordingBtn" class="btn btn-danger" disabled>
+                        <span class="btn-icon">⏹️</span>
+                        Stop Recording
+                    </button>
+                </div>
+
+                <!-- Status Indicator -->
+                <div class="status-indicator">
+                    <span id="statusText">Ready to start</span>
+                </div>
+            </section>
+
+            <!-- Playback Section (Hidden until recording completes) -->
+            <section class="playback-section" id="playbackSection" style="display: none;">
+                <h2>Recording Playback</h2>
+                <div class="playback-container">
+                    <video id="playbackVideo" class="playback-video" controls></video>
+                </div>
+                <div class="playback-controls">
+                    <a id="downloadLink" class="btn btn-secondary" download="recording.webm">
+                        <span class="btn-icon">⬇️</span>
+                        Download Recording
+                    </a>
+                    <button id="newRecordingBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🔄</span>
+                        New Recording
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Error Message Area -->
+        <div id="errorContainer" class="error-container" style="display: none;">
+            <div class="error-message">
+                <span id="errorText"></span>
+                <button class="error-close" onclick="this.parentElement.parentElement.style.display='none';">&times;</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>WebCamRecorder uses your browser's MediaRecorder API • Privacy: All recordings stay on your device</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
